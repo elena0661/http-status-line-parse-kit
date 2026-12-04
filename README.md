@@ -49,3 +49,10 @@ framing bugs in the caller.
 
 Note that the version is written as `<major>.<minor>`; `HTTP/2` alone is not
 accepted, so use `HTTP/2.0` when the minor version is zero.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
